@@ -1,0 +1,93 @@
+# Portfolio Project State
+
+Last updated: 2026-12-28
+Status: Active local implementation. Core visual and interaction prototype is running and manually tested; not yet release-ready. GitHub publication remains explicitly gated.
+
+## Product requirements confirmed by the user
+- Repository target: https://github.com/c-yogeetha/my-portfolio
+- Work in the existing InstaBox machine in isolated directory `/data/home/my-portfolio`.
+- Never erase Codespaces or unrelated machine directories.
+- Default artwork must be front-facing and match the user's second reference image. Side-facing view is optional and visitor-controlled.
+- Visual language is illustrated 2.5D, not a fully 3D scene.
+- Pupils track the pointer; head response is subtle.
+- Large fan tail, golden-yellow illumination on feather edges and through gaps.
+- Feather eyes are navigation hotspots; clicking should zoom from the selected eye into a section.
+- Responsive laptop/tablet/mobile layouts, keyboard/touch support and conventional navigation.
+- A concise recruiter view must be available without exploring the animation.
+- Music should avoid developer API keys and use official embeds / properly licensed assets.
+- Cloudflare Pages is the intended deployment target.
+- The autonomous job-search/resume/application agent is separate from this public portfolio MVP.
+
+## Approval boundaries
+- User approved the implementation plan on 2026-12-28 and authorized continued local development.
+- User explicitly said to push to GitHub only when implementation is ready AND after a separate explicit publication approval.
+- No GitHub push, remote branch, PR, repository overwrite, Codespaces erasure or Cloudflare deployment has been performed or is authorized yet.
+- Recheck remote repository contents immediately before any future approved write.
+- Do not delete unrelated data.
+
+## Environment
+- InstaBox machine: `yogeetha-workstation`, ID `m_agrh64t2kq3xa553sp6cmnfjxm`.
+- Workspace: `/data/home/my-portfolio`.
+- Node 22.23.5, npm 10.9.9, Git 2.47.3.
+- Disk pressure is critical: about 94% used, roughly 1.1 GiB free. Avoid large dependencies and do not delete unrelated user data.
+- Vite dev server job: `job-my68rphj`, normally on port 5173. Confirm log if it is not responding.
+
+## Current implementation
+- React 19 + TypeScript + Vite 8.
+- GSAP for pointer gaze and entrance animation.
+- `src/App.tsx`:
+  - Custom SVG peacock artwork, front-facing by default.
+  - 13 outer feather hotspots and 11 inner feather layers.
+  - Cursor-following pupils, subtle head response, blinking and breathing idle states.
+  - Feather hover/focus tooltip displays the destination section; selected feather glows.
+  - Feather click and Enter/Space activation open a section from the selected eye's screen position.
+  - Optional separate side-profile character and foreshortened fan-tail; visitor can restore front view.
+  - About, Projects, individual project detail, Experience, Achievements, Gallery and Contact.
+  - Project detail routes use `#projects/<slug>`.
+  - Recruiter quick view with concise professional summary and links.
+  - Conventional navigation menu and Escape-key close handling.
+  - Section dialog moves focus to its heading, traps Tab / Shift+Tab within the dialog and restores previous focus on close.
+  - Skip-to-content link.
+  - Music panel: typed title opens YouTube search in a new tab; pasted YouTube/Spotify URLs use official embed players.
+- `src/App.css`: dark navy / emerald / gold palette, feather-edge illumination, ambient rays, sparkles, hover/focus, side pose, project layouts, responsive breakpoints and reduced-motion handling.
+- `src/index.css`: typography, base reset and Google Fonts import (DM Sans + Playfair Display).
+- `index.html`: title, description, theme colour and Open Graph metadata.
+- `public/favicon.svg`: original peacock-inspired favicon.
+- `README.md`, `IMPLEMENTATION_PLAN.md`, `PROJECT_STATE.md`, `QA_REPORT.md`, `ASSET_CREDITS.md` maintained.
+- Artwork is hand-authored SVG in this project, not a downloaded stock peacock or copied third-party model.
+
+## Functional decisions and constraints
+- Music search has no developer API key. The title opens YouTube search; the visitor chooses a result and pastes its URL to play it through the official embed. Spotify and YouTube playback are provider-controlled official embeds.
+- Browser autoplay is not reliable or permitted without a user gesture. No audio should start unexpectedly on page load. A default soundtrack is not yet implemented.
+- The website does not download or rehost commercial songs. User-selected songs remain subject to provider terms and copyright.
+- No game has been added yet. Any later mini-game should be original code/art or use an explicit permissive licence and notices.
+- The public portfolio contains no AI agent credentials, job application data or private automation controls.
+
+## Verification completed on 2026-12-28
+- `npm run build`: passed (TypeScript + Vite).
+- `npm run lint`: passed, 0 warnings and 0 errors.
+- Latest bundle approx 313 KB JS (103 KB gzip) and 17.6 KB CSS (4.9 KB gzip).
+- Manual browser inspection at desktop 1440x900 and mobile 390x844 using headless Chromium screenshots.
+- Verified menu open, side-view toggle, music panel open, Projects direct hash, project card click to detail, mobile one-column project cards, feather hover tooltip and feather-click zoom to About.
+- Direct URL `/#projects/ai-meets-aqua` was manually loaded and displayed the correct project detail; Escape returned to `#projects`.
+- Focus placement and basic Tab / Shift+Tab navigation were manually checked.
+- No visual regression suite, screen-reader audit, cross-browser test or physical-device test has been completed.
+- Local directory is not a Git repository yet; no remote write has been made.
+
+## Known limitations / remaining release work
+1. Artwork is a custom illustration prototype, not yet final production-quality artwork exactly matching the supplied reference. Improve feather shape, body anatomy, shading, face details and gold lighting.
+2. Side pose is a separate vector character with a foreshortened tail; a smooth three-quarter rotation sequence is not implemented.
+3. Feather-to-section mapping is currently repeated/provisional. Finalize a coherent mapping and labels, while retaining the conventional menu.
+4. Project content is starter copy. User must review project summaries, statuses, stack, experience, achievements and CGPA before public release. Add verified repo/demo links and real screenshots only.
+5. Recruiter view needs final résumé PDF/link, verified contact email and role-targeted wording.
+6. Complete a screen-reader audit and verify focus restoration from SVG hotspots on major browsers.
+7. Test real YouTube/Spotify URLs and provider availability; do not claim arbitrary typed titles auto-resolve to playable media.
+8. Add optional original mini-game only after core portfolio is stable.
+9. Test at 1440x900, 1366x768, 1024x768, 768x1024, 390x844 and 360x800; verify no horizontal overflow and that the peacock remains large without clipping.
+10. Check external font loading fallback, performance, security headers, link targets and console errors.
+11. Add third-party licence notices and confirm all assets are original or permissively licensed.
+12. Prepare exact local diff / files list, then ask for separate explicit GitHub publication approval.
+13. After publication approval only, recheck GitHub repository state and push. Cloudflare deployment requires its own explicit approval.
+
+## Continuity protocol
+Read this file before every new project work session. Update it after substantive decisions, code changes, tests, blockers and handoffs. The Portfolio Project Steward plugin stores the same state, but does not automatically ingest every conversation.
