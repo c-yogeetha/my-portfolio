@@ -91,3 +91,14 @@ Status: Active local implementation. Core visual and interaction prototype is ru
 
 ## Continuity protocol
 Read this file before every new project work session. Update it after substantive decisions, code changes, tests, blockers and handoffs. The Portfolio Project Steward plugin stores the same state, but does not automatically ingest every conversation.
+
+## Publication update — 2026-12-28
+- User explicitly authorized GitHub push and Cloudflare deployment.
+- Git repository initialized in this workspace and pushed successfully to https://github.com/c-yogeetha/my-portfolio, branch main.
+- Initial published commit: 1fce0ff — Build interactive peacock portfolio prototype.
+- GitHub repository description updated to identify the project and state Cloudflare deployment pending.
+- Wrangler 4.177.0 is available through npx.
+- Cloudflare Wrangler is not authenticated on this InstaBox machine. wrangler whoami reports unauthenticated; no Cloudflare API token is configured in machine secrets.
+- Attempted Wrangler OAuth login through the machine Chromium browser; Cloudflare login challenge returned: There was a problem with verification. Please reload and try again. Therefore no Pages project was created and no deployment was made.
+- Required next step: user must complete Cloudflare authentication or provide a securely configured Cloudflare API token through InstaBox Secrets/dashboard (do not ask them to paste a high-value token into chat). Then create Pages project my-portfolio, deploy dist, verify the live URL, add that exact URL to README and GitHub repository description, and push the follow-up documentation commit.
+- GitHub publication is complete; Cloudflare deployment and live URL remain blocked only on Cloudflare account authorization.
