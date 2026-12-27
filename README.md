@@ -2,6 +2,8 @@
 
 A responsive React + TypeScript portfolio built around an original, hand-authored 2.5D peacock illustration.
 
+**Live website:** https://my-portfolio-bvi.pages.dev
+
 ## Run locally
 
 ```bash
@@ -36,11 +38,13 @@ A typed song title opens YouTube search. The visitor selects the desired result 
 - React 19, TypeScript, Vite 8
 - GSAP for motion
 - SVG and CSS for the illustrated character and lighting
-- Cloudflare Pages is the planned hosting target
+- Cloudflare Pages hosts the production website
 
-## Release status
+## Deployment
 
-Local prototype only. GitHub publication and Cloudflare deployment have not been approved or performed. Do not treat the starter project content as final until reviewed.
+The production site is deployed on Cloudflare Pages at [my-portfolio-bvi.pages.dev](https://my-portfolio-bvi.pages.dev). The project is connected to this GitHub repository on the `main` branch; new commits trigger Cloudflare Pages builds and deployments.
+
+The portfolio is an evolving release. Review project descriptions, contact details and links before using it as a final recruiter-facing profile.
 
 See:
 - [IMPLEMENTATION_PLAN.md](./IMPLEMENTATION_PLAN.md)

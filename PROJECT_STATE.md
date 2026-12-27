@@ -102,3 +102,16 @@ Read this file before every new project work session. Update it after substantiv
 - Attempted Wrangler OAuth login through the machine Chromium browser; Cloudflare login challenge returned: There was a problem with verification. Please reload and try again. Therefore no Pages project was created and no deployment was made.
 - Required next step: user must complete Cloudflare authentication or provide a securely configured Cloudflare API token through InstaBox Secrets/dashboard (do not ask them to paste a high-value token into chat). Then create Pages project my-portfolio, deploy dist, verify the live URL, add that exact URL to README and GitHub repository description, and push the follow-up documentation commit.
 - GitHub publication is complete; Cloudflare deployment and live URL remain blocked only on Cloudflare account authorization.
+
+## Cloudflare deployment completed — 2026-12-28
+- User confirmed Cloudflare sign-in was complete.
+- Used the existing InstaBox desktop browser and authenticated Cloudflare dashboard, not TinyFish or Wrangler API-token auth.
+- Cloudflare account: Default account; account ID `142cc301af91735e1266aa17bd00ab96`.
+- Created legacy Cloudflare Pages project `my-portfolio` from GitHub repository `c-yogeetha/my-portfolio`, branch `main`.
+- Build configuration: React (Vite), build command `npm run build`, output directory `dist`.
+- Cloudflare Pages assigned production hostname: https://my-portfolio-bvi.pages.dev
+- Cloudflare dashboard confirmed: Success! Your project is deployed to Region: Earth.
+- Verified public URL with curl: HTTP/2 200; expected HTML title and app bundle/CSS assets are served.
+- Updated README with live production URL and connected-main deployment behaviour; updated old release-status text.
+- Next: commit and push README + project state; update GitHub repository description with the live URL; verify final GitHub metadata.
+- Wrangler CLI remains unauthenticated, but it is not needed for this Git-connected Pages deployment.
