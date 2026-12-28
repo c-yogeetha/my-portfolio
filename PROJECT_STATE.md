@@ -115,3 +115,30 @@ Read this file before every new project work session. Update it after substantiv
 - Updated README with live production URL and connected-main deployment behaviour; updated old release-status text.
 - Next: commit and push README + project state; update GitHub repository description with the live URL; verify final GitHub metadata.
 - Wrangler CLI remains unauthenticated, but it is not needed for this Git-connected Pages deployment.
+
+## External safety warning investigation — 2026-12-28
+- Investigated https://my-portfolio-bvi.pages.dev after friend saw a "potentially risky website" warning.
+- Live site responds HTTP 200; TLS cert CN matches host, Let's Encrypt valid 2026-12-27 to 2027-03-27.
+- Reviewed app source: no auto redirect, automatic download, login/credential capture form, eval, document.write, service worker, fetch/XHR or unknown off-domain script. Third-party references are Google Fonts and visitor-triggered official YouTube/Spotify search/embed only.
+- npm audit reports zero vulnerabilities.
+- Google Safe Browsing Transparency Report returns "No available data" (not a clean certification and not a flagged report).
+- VirusTotal domain view: 0/92 vendors flag host as malicious; analysis timestamp approximately 8 hours before review.
+- VirusTotal exact-URL lookup: item not found (no exact-URL record submitted/indexed).
+- urlscan.io search returns zero existing scans.
+- Search of exact hostname returned no indexed threat report.
+- Likely cause is generic shared pages.dev hostname / local ISP or link-scanner reputation controls. Public research documents phishing abuse of Cloudflare Pages subdomains; this is ecosystem context, not proof this specific host is flagged.
+- The Cloudflare account Domains view has no configured domains ("No data available"), so no existing custom domain can be attached from this account.
+- No application code change was made because the checks found no harmful behaviour to remediate. Do not use cosmetic metadata/CSP changes as a false claim of fixing a reputation warning.
+- Best durable mitigation: attach a user-owned custom domain to the existing Pages project and share that branded host. New domains still need reputation history and cannot guarantee all filters will trust them.
+- Need user's existing domain or explicit approval for domain purchase; a domain purchase has cost. Also need friend's warning screenshot or exact browser / messaging app / ISP to file the correct vendor-specific review or allowlist request.
+- Do not claim warning is resolved until a custom-domain URL is deployed and checked on the affected provider/network.
+- Detailed findings saved in QA_REPORT.md under "Website warning / reputation investigation".
+
+## Site hardening follow-up — 2026-12-28
+- Re-audited app source and built bundle after owner disputed generic pages.dev explanation.
+- No malicious behaviour found. App only loads Google Fonts; YouTube/Spotify are visitor-provided and constrained to official embed hosts; YouTube search opens only on explicit visitor submit; GitHub/LinkedIn are ordinary links.
+- Chromium test on InstaBox loads the expected portfolio directly with no warning/interstitial.
+- Added public/_headers security policies (CSP, X-Frame-Options, nosniff, referrer policy, Permissions-Policy, HSTS), public/robots.txt, public/sitemap.xml, public/.well-known/security.txt and enhanced page identity/canonical/OG/noscript metadata.
+- npm run build succeeds; full npm audit --audit-level=high returns 0 vulnerabilities.
+- This hardens the site but cannot be represented as confirmed resolution of the friend's specific warning. Need screenshot + exact browser/app/network to isolate the warning provider.
+- Detailed follow-up in QA_REPORT.md.

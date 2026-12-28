@@ -1,0 +1,3 @@
+Contact: https://github.com/c-yogeetha
+Preferred-Languages: en
+Canonical: https://my-portfolio-bvi.pages.dev/.well-known/security.txt
