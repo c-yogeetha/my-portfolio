@@ -142,3 +142,13 @@ Read this file before every new project work session. Update it after substantiv
 - npm run build succeeds; full npm audit --audit-level=high returns 0 vulnerabilities.
 - This hardens the site but cannot be represented as confirmed resolution of the friend's specific warning. Need screenshot + exact browser/app/network to isolate the warning provider.
 - Detailed follow-up in QA_REPORT.md.
+
+## Deployment connection correction — 2026-12-28
+- Cloudflare Pages Deployments UI explicitly warns: 'This project is disconnected from your Git account. This may cause deployments to fail.'
+- Latest production deployment is still commit 62e4e13 (roughly 9h old), while GitHub main is e54bdb9. GitHub push did not deploy.
+- Settings UI still lists Git repo c-yogeetha/my-portfolio and Automatic deployments Enabled, but connection warning remains. Reauthorization required.
+- Current hardening commit e54bdb9 is in GitHub only, not live. Do not represent CSP/security headers, noscript or robots files as deployed.
+- Did not authorize Wrangler's 28-scope OAuth request because it includes unrelated account/billing/secrets permissions. No Cloudflare token was created.
+- The old production source commit 62e4e13 was inspected and matches the current portfolio code; no malicious source changes found. Git disconnection is a confirmed deployment defect, not proven cause of the friend's warning.
+- To complete deployment, reauthorize Cloudflare's GitHub app connection through the Cloudflare project Manage flow or use a narrowly scoped Cloudflare Pages Edit API token. Then confirm deployment source commit e54bdb9 and verify response headers/assets.
+- To diagnose the external warning, still require the exact warning screenshot/text and affected browser/app/network. Site loads normally in InstaBox Chromium; external scans show no detection.

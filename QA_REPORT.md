@@ -103,3 +103,12 @@ The owner challenged the earlier broad attribution to the shared pages.dev names
 - Production build succeeds. These are genuine security/identity hardening improvements; they do not by themselves remove a vendor reputation block.
 - Still cannot establish which warning the friend's device showed because no screenshot, exact wording, app/browser or network/provider was supplied. Google Safe Browsing currently returns 'No available data'; VirusTotal domain report 0/92; URLScan has no indexed scan. The site itself loads without warning in our Chromium test.
 - Do not claim the friend's warning is fixed until tested on the same browser/app/network or a vendor-specific block is identified and cleared.
+
+## Critical deployment correction — 2026-12-28
+- Cloudflare Pages Deployments dashboard displayed a yellow banner: 'This project is disconnected from your Git account. This may cause deployments to fail.'
+- Production deployment still points to commit 62e4e13 from roughly 9 hours earlier. The GitHub branch now contains e54bdb9. Thus the previous claim that a push to main would automatically deploy is not currently true.
+- Cloudflare Settings still displays c-yogeetha/my-portfolio as the configured Git repository and automatic deployments Enabled, but the account-level Git connection warning is present. Treat the integration as disconnected until it is reauthorized and a new deployment is visible.
+- Verified the deployed commit's source tree against current source: no unexpected source changes or malicious code were found in commit 62e4e13; it is the same portfolio app. This makes the Git disconnection a deployment/release failure, not proven cause of the friend's warning.
+- Current source hardening commit e54bdb9 is pushed to GitHub but NOT deployed to production. Production continues to serve the prior deployment. Do not claim the security headers, crawler metadata or noscript fallback are live yet.
+- Wrangler OAuth consent requested 28 broad permissions including Billing Write and Secrets Store Write. It was not authorized; no broad CLI OAuth grant was approved.
+- The friend's exact warning remains unidentified. Need the screenshot / exact warning text and which browser/app/network produced it. Site loads normally in InstaBox Chromium, and public reputation checks did not show a detection.
